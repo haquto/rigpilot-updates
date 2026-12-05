@@ -1,6 +1,6 @@
 {
-  "version": "0.7",
-  "notes": "Turbo modu, Oyna düğmesi, Bellek aracı, Format sonrası kurulum, NVIDIA sıcaklık ve yük, Windows ile başlatma ve birçok düzeltme.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.7.exe",
-  "sha256": "d7685ae82c98a0d2a8740acb097daf69fc6ad033c9080aca97609ce17ff048e9"
+  "version": "0.7.1",
+  "notes": "Turbo artık Nihai performans (Ultimate Performance) planına dokunmuyor. Turbo modu, Oyna düğmesi, Bellek aracı, Format sonrası kurulum, NVIDIA sıcaklık ve yük, Windows ile başlatma.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.7.1.exe",
+  "sha256": "cf32669e8821a084e549cc125bb696986c145d9ef3dea02bbbfead24e65da12f"
 }
