@@ -1,6 +1,6 @@
 {
-  "version": "0.8.2",
-  "notes": "Format sonrası kurulum, sitesinden kurulan programları (Chrome, Discord, MSI Afterburner…) artık doğru tanıyor.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.2.exe",
-  "sha256": "6ec22d97997a62053e76dbc34f1f9807f8e67221d8e3ba24c3444f7bb0426aff"
+  "version": "0.8.3",
+  "notes": "BIOS adımları WhatsApp'a eksiksiz gidiyor (önceden ilk adımda kesiliyordu).",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.3.exe",
+  "sha256": "d9202bfc1ba35cfaeb4c667ceb474822a067158228688d6ee4a372d877afc6a1"
 }
