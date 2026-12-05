@@ -1,6 +1,6 @@
 {
-  "version": "0.9",
-  "notes": "Yeni: 3D donanım (işlemci, anakart, RAM, 1-2-3 fanlı ekran kartı, NVMe/SATA SSD/HDD), BIOS'a yeniden başlat, sağ üstte ayar arama (Ctrl+K), daha akıcı ekranlar.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.9.exe",
-  "sha256": "ff29749685071ee971d7d9341d0ab4355e7a92e5e6754bf757020f2411437d15"
+  "version": "0.9.1",
+  "notes": "BIOS'a yeniden başlat düzeltildi: artık her bilgisayarda çalışıyor; BIOS kendiliğinden açılamıyorsa açılışta hangi tuşa basacağını söylüyor.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.9.1.exe",
+  "sha256": "cc0e1cdde70d0be9b044a39dc188571516c824c3911f79b257d11570423ff18e"
 }
