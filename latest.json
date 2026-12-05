@@ -1,6 +1,6 @@
 {
-  "version": "0.8",
-  "notes": "Donanım sağlığı (SSD ömrü, pil, donanım hataları), büyüyen BIOS rehberi (Memory Context Restore, Power Down, Fast Boot; Gigabyte, ASUS, MSI, ASRock), yeni paket düzeni ve Yenilikler ekranı.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.exe",
-  "sha256": "7d7b74804bae489ad83d2d6ece790cf7e84e155fa5a812772c0bb980e7718628"
+  "version": "0.8.1",
+  "notes": "SSD ömrü artık diskin kendisinden okunuyor (NVMe ve SATA): kalan ömür, toplam yazılan veri, yedek alan, veri hataları. Ömür bilgisi vermeyen diskler artık yanlışlıkla %100 görünmüyor.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.1.exe",
+  "sha256": "8bb6ce28c40c2d15762f73448d785a67073f378454a139214fd6a1a8783ec041"
 }
