@@ -1,6 +1,6 @@
 {
-  "version": "0.7.1",
-  "notes": "Turbo artık Nihai performans (Ultimate Performance) planına dokunmuyor. Turbo modu, Oyna düğmesi, Bellek aracı, Format sonrası kurulum, NVIDIA sıcaklık ve yük, Windows ile başlatma.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.7.1.exe",
-  "sha256": "cf32669e8821a084e549cc125bb696986c145d9ef3dea02bbbfead24e65da12f"
+  "version": "0.7.2",
+  "notes": "Oyun kartlarında yazı tipi düzeltildi, Epic ve Riot oyunlarında oyun adı kapakta görünüyor, ping 1 ms altındaysa <1 ms yazıyor. Turbo, Oyna düğmesi, Bellek aracı, Format sonrası kurulum.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.7.2.exe",
+  "sha256": "76ec8efc8b3a4874bec50913fdb11de892361b24f8f2c7b0fb4f76b4bb09fe13"
 }
