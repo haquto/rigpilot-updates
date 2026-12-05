@@ -1,6 +1,6 @@
 {
-  "version": "0.8.3",
-  "notes": "BIOS adımları WhatsApp'a eksiksiz gidiyor (önceden ilk adımda kesiliyordu).",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.3.exe",
-  "sha256": "d9202bfc1ba35cfaeb4c667ceb474822a067158228688d6ee4a372d877afc6a1"
+  "version": "0.8.4",
+  "notes": "Premium için altın tema, daha sakin animasyonlar, WhatsApp uygulaması yoksa WhatsApp Web, güncelleme düğmesinde indirme durumu.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.4.exe",
+  "sha256": "30b31c53533ade1e564ab0fa51f20dc57f7ef55b61859ce17d9eff58f5fbed75"
 }
