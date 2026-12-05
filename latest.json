@@ -1,6 +1,6 @@
 {
-  "version": "0.7.2",
-  "notes": "Oyun kartlarında yazı tipi düzeltildi, Epic ve Riot oyunlarında oyun adı kapakta görünüyor, ping 1 ms altındaysa <1 ms yazıyor. Turbo, Oyna düğmesi, Bellek aracı, Format sonrası kurulum.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.7.2.exe",
-  "sha256": "76ec8efc8b3a4874bec50913fdb11de892361b24f8f2c7b0fb4f76b4bb09fe13"
+  "version": "0.8",
+  "notes": "Donanım sağlığı (SSD ömrü, pil, donanım hataları), büyüyen BIOS rehberi (Memory Context Restore, Power Down, Fast Boot; Gigabyte, ASUS, MSI, ASRock), yeni paket düzeni ve Yenilikler ekranı.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-0.8.exe",
+  "sha256": "7d7b74804bae489ad83d2d6ece790cf7e84e155fa5a812772c0bb980e7718628"
 }
