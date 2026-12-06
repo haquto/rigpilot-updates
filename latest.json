@@ -1,5 +1,6 @@
 {
-  "version": "1.0.1",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.1.exe",
-  "sha256": "ffd7f777fe27297b4c53a9ad6713a0237afda6ce8fc4aa306b379bb49de671ad"
+  "version": "1.0.2",
+  "notes": "RigPilot 1.0.2: Yeni Ekran rengi aracı (Oyun sekmesi). Canlılığı %400'e kadar çıkar, karanlık alanları aç, parlaklığı ve kontrastı ayarla. NVIDIA kartlarda tam ekran dahil her oyunda çalışır. Hazır ayarlar, sadece oyundayken modu ve F7 kısayolu.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.2.exe",
+  "sha256": "e69a5b6d08528bd00cd562e8eb197d797c60ee59ec4d5fa2fc76823b299fe3bb"
 }
