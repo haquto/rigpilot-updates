@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RigPilot: oyun bilgisayarı için tek tıkla optimizasyon</title>
+<meta name="description" content="Bilgisayarın oyunda kasıyor mu? RigPilot tek tıkla tarar, seni neyin yavaşlattığını gösterir ve güvenli Windows ayarlarını uygular. Her ayar tek tıkla geri alınır. Windows 10 ve 11 için ücretsiz.">
+<meta name="theme-color" content="#0C0E12">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RigPilot: bilgisayarın oyunda kasıyor mu?">
+<meta property="og:description" content="Tek tıkla tara, seni neyin yavaşlattığını gör, güvenli ayarları uygula. Her ayar tek tıkla geri alınır.">
+<meta property="og:image" content="https://haquto.github.io/rigpilot-updates/assets/og.png">
+<meta property="og:url" content="https://haquto.github.io/rigpilot-updates/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0E12;--panel:#15181F;--soft:#1D212A;--line:#272C37;--ink:#EEF1F5;--mute:#9AA3B2;
+  --cyan:#22D3C5;--blue:#2B8CFF;--gold:#F2C14E;--on:#04201E;
+  --display:Poppins,"Segoe UI",system-ui,sans-serif;--sans:Inter,"Segoe UI",system-ui,sans-serif;
+  --wrap:1160px;--gut:24px;--e:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+html[lang=tr] .en,html[lang=en] .tr{display:none!important}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(28px,3.4vw,39px)}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+p{color:var(--mute);max-width:62ch}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px var(--display);letter-spacing:-.01em}
+.brand svg{width:34px;height:34px}
+.brand b{color:var(--cyan);font-weight:700}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:8px 12px;border-radius:10px}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);font:600 13px var(--sans);padding:7px 10px;border-radius:10px;cursor:pointer}
+.lang:hover{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 16px var(--sans);padding:14px 22px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:transform .15s var(--e),background .15s,border-color .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.pri{background:linear-gradient(135deg,var(--cyan),#3FE0D2);color:var(--on);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--cyan) 70%,transparent)}
+.pri:hover{background:#4BE5D8}
+.ghost{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.ghost:hover{border-color:#3A4150;background:var(--soft)}
+.top .btn{padding:9px 16px;font-size:14px;border-radius:11px;box-shadow:none}
+
+/* hero */
+.hero{padding:56px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;margin-bottom:22px}
+.lead{font-size:19px;line-height:1.55;color:#C3CAD5;margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{font-size:14px;margin-top:16px}
+.dlnote{margin-top:16px;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:12px 14px;max-width:46ch}
+.dlnote[hidden]{display:none}
+.stage{position:relative;padding:17% 0 9%}
+.gauge{position:absolute;left:-6%;top:-4%;width:112%;max-width:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--cyan) 55%,transparent))}
+.gauge .ticks{animation:fade .8s ease .5s both}
+@keyframes fade{from{opacity:0}}
+.gauge .arc{stroke-dasharray:100;stroke-dashoffset:0;animation:draw 1.3s var(--e) .1s both}
+@keyframes draw{from{stroke-dashoffset:100}}
+.win{position:relative;z-index:1;border-radius:14px;overflow:hidden;border:1px solid #2E3441;background:var(--panel);box-shadow:0 50px 100px -40px #000,0 0 0 1px #000;animation:rise .9s var(--e) .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.wbar{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;font:500 12px var(--sans);color:#C8CED8;background:#1A1E26;border-bottom:1px solid #262B35}
+.wbar svg{width:14px;height:14px}
+.wbar i{margin-left:auto;display:flex;gap:18px;font-style:normal;color:#8D96A5;letter-spacing:.1em}
+
+/* steps */
+.sec{padding:96px 0}
+.sec>.wrap>h2{margin-bottom:14px}
+.sec>.wrap>p.intro{margin-bottom:44px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.steps li{list-style:none;position:relative;padding:0 24px 0 0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--cyan);color:var(--cyan);font:700 17px var(--display);background:var(--bg);position:relative;z-index:1;margin-bottom:18px}
+.steps li::after{content:"";position:absolute;top:22px;left:44px;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--line))}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:6px}
+.steps p{font-size:15px}
+.steps{padding:0}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.flip .txt{order:2}
+.feat h2{font-size:clamp(26px,2.8vw,34px);margin-bottom:14px}
+.feat p{font-size:17px}
+.feat ul{margin:18px 0 0;padding:0;display:grid;gap:10px}
+.feat li,.trust li{list-style:none;display:grid;grid-template-columns:22px 1fr;gap:10px;color:#C3CAD5;font-size:16px}
+.feat li svg,.trust li svg{width:20px;height:20px;margin-top:3px;color:var(--cyan)}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #2E3441;box-shadow:0 40px 80px -40px #000;background:var(--panel)}
+.shot.gold{border-color:color-mix(in srgb,var(--gold) 35%,#2E3441)}
+.tag{display:inline-block;font:600 13px var(--sans);padding:3px 10px;border-radius:99px;margin-bottom:14px;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan)}
+.tag.gold{background:color-mix(in srgb,var(--gold) 15%,transparent);color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr;gap:14px}
+
+/* trust */
+.trust{background:linear-gradient(180deg,var(--bg),#0F1218 40%,var(--bg))}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+.trust ul{margin:26px 0 0;padding:0;display:grid;gap:14px}
+
+/* video */
+.vid .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}
+.phone{width:min(320px,78vw);aspect-ratio:9/16;border-radius:34px;border:8px solid #1B1F27;outline:1px solid #2E3441;overflow:hidden;background:#000;box-shadow:0 50px 90px -40px #000}
+.phone video{width:100%;height:100%;object-fit:cover}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* plans */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{padding:13px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;color:#C3CAD5;font-weight:400}
+.tbl thead th{font:600 18px var(--display);padding:18px 16px;border-bottom:1px solid #343B48;vertical-align:bottom}
+.tbl thead th small{display:block;font:500 13px var(--sans);color:var(--mute);margin-top:2px}
+.tbl .p2{background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+.tbl .p3{background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.tbl thead .p2{color:var(--cyan);border-radius:14px 14px 0 0}
+.tbl thead .p3{color:var(--gold);border-radius:14px 14px 0 0}
+.tbl svg{width:20px;height:20px;margin:0 auto}
+.yes{color:var(--cyan)}.p3 .yes{color:var(--gold)}
+.no{color:#4A5262}
+.tbl tfoot td{border-bottom:0;padding-top:20px}
+.tbl tfoot .btn{padding:11px 16px;font-size:14px;width:100%;max-width:190px}
+.tblwrap{overflow-x:auto;margin:0 calc(var(--gut) * -1);padding:0 var(--gut)}
+.note{font-size:15px;margin-top:22px}
+.planbtns{display:none}
+
+/* faq */
+.faq details,.faq h2{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:600 18px var(--sans);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s var(--e)}
+details[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+details p{padding:0 0 22px;font-size:16px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer nav a{color:var(--mute);text-decoration:none;font-size:15px}
+footer nav a:hover{color:var(--ink)}
+footer small{color:#6D7686;font-size:13px}
+
+@media (max-width:960px){
+  .hero .wrap,.feat,.feat.flip,.trust .wrap,.vid .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .feat.flip .txt{order:0}
+  .hero{padding-top:44px}
+  .stage{padding:14% 0 6%;margin:0 4%}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}
+  .steps li:nth-child(2)::after{display:none}
+  .vid .phone{margin:0 auto}
+  .nav{display:none}
+  .lang{margin-left:auto}
+}
+@media (max-width:560px){
+  :root{--gut:16px}
+  .top .btn{display:none}
+  .sec{padding:64px 0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li::after{display:none}
+  .lead{font-size:17px}
+  .ctas .btn{flex:1 1 100%}
+  .tbl{font-size:14px}
+  .tbl th,.tbl td{padding:11px 4px}
+  .tbl th:first-child,.tbl td:first-child{width:52%;padding-left:0}
+  .tbl thead th{font-size:14px}
+  .tbl tfoot{display:none}
+  .planbtns{display:grid;gap:10px;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2B8CFF"/><stop offset="1" stop-color="#22D3C5"/></linearGradient>
+    <linearGradient id="gN" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2B8CFF"/><stop offset="1" stop-color="#22D3C5"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240"><path d="M49.3 195.7A100 100 0 1 1 190.7 195.7" fill="none" stroke="#EEF1F5" stroke-opacity=".12" stroke-width="16" stroke-linecap="round"/><path d="M49.3 195.7A100 100 0 1 1 190.7 195.7" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/><g transform="translate(120 125) rotate(45)"><path d="M0-65.3 45.2 48.7 0 25.2-45.2 48.7Z" fill="#EEF1F5"/><path d="M0-65.3 45.2 48.7 0 25.2Z" fill="url(#gN)"/></g></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dash" viewBox="0 0 24 24"><path d="M7 12h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="tt" viewBox="0 0 24 24"><path d="M14 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.3 8.6c.2 2.9 3 5.6 5.9 5.9l1-1.3-2-1-1 .8c-.9-.4-1.8-1.3-2.3-2.3l.8-1-1-2z" fill="currentColor"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path d="M3.5 5.6l7-1v6.8h-7zM12 4.4l8.5-1.2v8.2H12zM3.5 12.6h7v6.8l-7-1zM12 12.6h8.5v8.2L12 19.6z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="RigPilot"><svg><use href="#mark"/></svg><span>Rig<b>Pilot</b></span></a>
+    <nav class="nav" aria-label="Sayfa">
+      <a href="#ozellikler"><span class="tr">Özellikler</span><span class="en">Features</span></a>
+      <a href="#paketler"><span class="tr">Paketler</span><span class="en">Plans</span></a>
+      <a href="#sss"><span class="tr">SSS</span><span class="en">FAQ</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button"><span class="tr" lang="en">EN</span><span class="en" lang="tr">TR</span></button>
+    <a class="btn pri" data-dl href="https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.exe"><span class="tr">Ücretsiz indir</span><span class="en">Download free</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span class="tr">Bilgisayarın oyunda kasıyor mu?</span><span class="en">Does your PC stutter in games?</span></h1>
+      <p class="lead"><span class="tr">RigPilot bilgisayarını tek tıkla tarar, seni neyin yavaşlattığını gösterir ve güvenli ayarları uygular. Hiçbir şey sen onaylamadan değişmez, her ayar tek tıkla geri alınır.</span><span class="en">RigPilot scans your PC in one click, shows what is slowing you down and applies safe settings. Nothing changes until you approve it, and every change can be undone in one click.</span></p>
+      <div class="ctas">
+        <a class="btn pri" data-dl href="https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.exe"><svg><use href="#dl"/></svg><span class="tr">Ücretsiz indir</span><span class="en">Download free</span></a>
+        <a class="btn ghost" href="https://ig.me/m/rigpilott" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span class="tr">Instagram'dan yaz</span><span class="en">Message us</span></a>
+      </div>
+      <p class="fine"><span class="tr">Windows 10 ve 11 için. Sürüm <span data-ver>1.0</span>.</span><span class="en">For Windows 10 and 11. Version <span data-ver>1.0</span>.</span></p>
+      <p class="dlnote" id="dlnote" hidden role="status"><span class="tr">İndirme başladı. Windows "bilgisayarınız korundu" derse <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a bas.</span><span class="en">Your download has started. If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>.</span></p>
+    </div>
+    <div class="stage">
+      <svg class="gauge" viewBox="0 0 240 240" aria-hidden="true"><path d="M49.3 195.7A100 100 0 1 1 190.7 195.7" fill="none" stroke="#EEF1F5" stroke-opacity=".07" stroke-width="3" stroke-linecap="round"/><path class="arc" pathLength="100" d="M49.3 195.7A100 100 0 1 1 190.7 195.7" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round"/><g class="ticks" stroke="#EEF1F5" stroke-linecap="round"><path d="M42.2 202.8L34.4 210.6" stroke-width="1.6" stroke-opacity="0.55"/><path d="M29.1 188.7L25.0 191.5" stroke-width="1" stroke-opacity="0.28"/><path d="M19.4 171.9L14.9 174.0" stroke-width="1" stroke-opacity="0.28"/><path d="M12.8 153.7L8.0 155.0" stroke-width="1" stroke-opacity="0.28"/><path d="M9.4 134.7L4.4 135.1" stroke-width="1" stroke-opacity="0.28"/><path d="M9.4 115.3L4.4 114.9" stroke-width="1" stroke-opacity="0.28"/><path d="M12.8 96.3L8.0 95.0" stroke-width="1" stroke-opacity="0.28"/><path d="M19.4 78.1L14.9 76.0" stroke-width="1" stroke-opacity="0.28"/><path d="M29.1 61.3L25.0 58.5" stroke-width="1" stroke-opacity="0.28"/><path d="M42.2 47.2L34.4 39.4" stroke-width="1.6" stroke-opacity="0.55"/><path d="M56.3 34.1L53.5 30.0" stroke-width="1" stroke-opacity="0.28"/><path d="M73.1 24.4L71.0 19.9" stroke-width="1" stroke-opacity="0.28"/><path d="M91.3 17.8L90.0 13.0" stroke-width="1" stroke-opacity="0.28"/><path d="M110.3 14.4L109.9 9.4" stroke-width="1" stroke-opacity="0.28"/><path d="M129.7 14.4L130.1 9.4" stroke-width="1" stroke-opacity="0.28"/><path d="M148.7 17.8L150.0 13.0" stroke-width="1" stroke-opacity="0.28"/><path d="M166.9 24.4L169.0 19.9" stroke-width="1" stroke-opacity="0.28"/><path d="M183.7 34.1L186.5 30.0" stroke-width="1" stroke-opacity="0.28"/><path d="M197.8 47.2L205.6 39.4" stroke-width="1.6" stroke-opacity="0.55"/><path d="M210.9 61.3L215.0 58.5" stroke-width="1" stroke-opacity="0.28"/><path d="M220.6 78.1L225.1 76.0" stroke-width="1" stroke-opacity="0.28"/><path d="M227.2 96.3L232.0 95.0" stroke-width="1" stroke-opacity="0.28"/><path d="M230.6 115.3L235.6 114.9" stroke-width="1" stroke-opacity="0.28"/><path d="M230.6 134.7L235.6 135.1" stroke-width="1" stroke-opacity="0.28"/><path d="M227.2 153.7L232.0 155.0" stroke-width="1" stroke-opacity="0.28"/><path d="M220.6 171.9L225.1 174.0" stroke-width="1" stroke-opacity="0.28"/><path d="M210.9 188.7L215.0 191.5" stroke-width="1" stroke-opacity="0.28"/><path d="M197.8 202.8L205.6 210.6" stroke-width="1.6" stroke-opacity="0.55"/></g></svg>
+      <figure class="win">
+        <div class="wbar"><svg><use href="#mark"/></svg>RigPilot<i aria-hidden="true"><span>–</span><span>□</span><span>✕</span></i></div>
+        <img src="assets/cockpit.webp" width="1280" height="822" alt="RigPilot kokpit ekranı: uçuş öncesi kontrol adımları ve sistem puanı" fetchpriority="high">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nasil">
+  <div class="wrap">
+    <h2><span class="tr">Dört adımda hazır</span><span class="en">Ready in four steps</span></h2>
+    <p class="intro"><span class="tr">Uygulamayı açtığında seni bu sıra karşılar. Ne yaptığını her adımda görürsün.</span><span class="en">This is what greets you when you open the app. You see what happens at every step.</span></p>
+    <ol class="steps">
+      <li><h3><span class="tr">Tara</span><span class="en">Scan</span></h3><p><span class="tr">Donanımını ve Windows ayarlarını okur, sana bir sistem puanı verir.</span><span class="en">Reads your hardware and Windows settings and gives you a system score.</span></p></li>
+      <li><h3><span class="tr">Gözden geçir</span><span class="en">Review</span></h3><p><span class="tr">Bulguları ve önerilen ayarları görürsün: neden önerildiğini ve ne kadar güvenli olduğunu.</span><span class="en">See the findings and suggested settings, why each one is suggested and how safe it is.</span></p></li>
+      <li><h3><span class="tr">Uygula</span><span class="en">Apply</span></h3><p><span class="tr">Sadece seçtiklerin uygulanır ve hepsi Uçuş kaydı'na yazılır.</span><span class="en">Only what you pick is applied, and all of it goes into the Flight log.</span></p></li>
+      <li><h3><span class="tr">Ölç</span><span class="en">Measure</span></h3><p><span class="tr">Aynı sahnede önce ve sonra FPS ölç, farkı kendin gör.</span><span class="en">Measure FPS before and after in the same scene and see the difference yourself.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="ozellikler" style="padding-top:24px">
+  <div class="wrap">
+    <article class="feat">
+      <div class="txt">
+        <h2><span class="tr">Hazır rotalar ya da kendi planın</span><span class="en">Preset routes or your own plan</span></h2>
+        <p><span class="tr">Ayar merkezinde dengeli, rekabet ve düşük gecikme rotalarından birini seç ya da kartlardan kendi planını kur. Her ayarın ne yaptığı ve ne kadar riskli olduğu kartın üstünde yazar.</span><span class="en">In the Settings hub, pick a balanced, competitive or low-latency route, or build your own plan from the cards. Each card says what the setting does and how risky it is.</span></p>
+        <ul>
+          <li><svg><use href="#ok"/></svg><span class="tr">Gecikme, performans, ağ ve gizlilik ayarları</span><span class="en">Latency, performance, network and privacy settings</span></li>
+          <li><svg><use href="#ok"/></svg><span class="tr">Windows sürümüne uymayan ayarlar zaten gizlenir</span><span class="en">Settings that don't fit your Windows version are left out</span></li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/settings.webp" width="1280" height="822" loading="lazy" alt="Ayar merkezi: rotalar ve ayar kartları">
+    </article>
+
+    <article class="feat flip">
+      <div class="txt">
+        <span class="tag"><span class="tr">Plus ve Premium</span><span class="en">Plus and Premium</span></span>
+        <h2><span class="tr">Turbo: oyuna girince oyun modu</span><span class="en">Turbo: game mode when you play</span></h2>
+        <p><span class="tr">Turbo açıkken oyunu başlattığın an bilgisayar yüksek performans güç planına geçer ve arka plandaki programlar yavaşlatılır. Oyundan çıkınca her şey eski haline döner.</span><span class="en">With Turbo on, your PC switches to a high-performance power plan and slows down background apps the moment a game starts. When you quit, everything goes back to how it was.</span></p>
+        <ul>
+          <li><svg><use href="#ok"/></svg><span class="tr">Steam, Epic ve Riot oyunlarını kendisi tanır</span><span class="en">Recognises Steam, Epic and Riot games by itself</span></li>
+          <li><svg><use href="#ok"/></svg><span class="tr">Oyun dosyalarına dokunmaz</span><span class="en">Never touches game files</span></li>
+        </ul>
+      </div>
+      <img class="shot" src="assets/turbo.webp" width="1280" height="822" loading="lazy" alt="Turbo ekranı">
+    </article>
+
+    <article class="feat">
+      <div class="txt">
+        <span class="tag"><span class="tr">Plus ve Premium</span><span class="en">Plus and Premium</span></span>
+        <h2><span class="tr">Tahmin değil, ölçüm</span><span class="en">Measured, not guessed</span></h2>
+        <p><span class="tr">FPS testi Intel PresentMon ile ortalama FPS'i, %1 ve %0,1 düşük değerlerini ölçer. Takılmalar en çok bu düşük değerlerde görünür. Oyun içinde köşede canlı FPS sayacı da açabilirsin.</span><span class="en">The FPS test uses Intel PresentMon to measure average FPS plus the 1% and 0.1% lows, where stutters actually show up. You can also turn on a live FPS counter in the corner of your game.</span></p>
+      </div>
+      <img class="shot gold" src="assets/fps.webp" width="1280" height="822" loading="lazy" alt="FPS testi ekranı">
+    </article>
+
+    <article class="feat flip">
+      <div class="txt">
+        <h2><span class="tr">Donanımını yakından tanı</span><span class="en">Know your hardware</span></h2>
+        <p><span class="tr">Parçaların, bilgisayarından okunan bilgilere göre 3D çizilir; ekran kartının fan sayısına kadar. Premium'daki donanım sağlığı ekranı da SSD'nin kalan ömrünü, sıcaklıkları ve son 30 gündeki donanım hatalarını gösterir.</span><span class="en">Your parts are drawn in 3D from what RigPilot reads off your PC, down to how many fans your graphics card has. Premium adds a hardware health screen with your SSD's remaining life, temperatures and hardware errors from the last 30 days.</span></p>
+      </div>
+      <div class="pair">
+        <img class="shot" src="assets/rig3d.webp" width="1280" height="822" loading="lazy" alt="3D donanım görünümü">
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="txt">
+        <h2><span class="tr">BIOS ve sürücüler, adım adım</span><span class="en">BIOS and drivers, step by step</span></h2>
+        <p><span class="tr">Premium'daki BIOS rehberi anakartına göre hazırlanır: EXPO/XMP, Resizable BAR ve daha fazlası, menü yollarıyla. BIOS'a girmek için tuş aramana da gerek yok, her pakette uygulamadan tek tıkla yeniden başlatırsın. Sürücüler ekranı ise ekran kartı, chipset ve BIOS sürümünün ne kadar eski olduğunu gösterip seni üreticinin resmî sayfasına götürür.</span><span class="en">The BIOS guide in Premium is made for your motherboard: EXPO/XMP, Resizable BAR and more, with the menu paths. And no hunting for the right key: every plan restarts into BIOS from the app in one click. The Drivers screen shows how old your graphics, chipset and BIOS versions are and takes you to the maker's official page.</span></p>
+      </div>
+      <img class="shot gold" src="assets/bios.webp" width="1280" height="822" loading="lazy" alt="BIOS rehberi ekranı">
+    </article>
+  </div>
+</section>
+
+<section class="sec trust">
+  <div class="wrap">
+    <div>
+      <h2><span class="tr">Hiçbir şey sen onaylamadan değişmez</span><span class="en">Nothing changes until you say so</span></h2>
+      <ul>
+        <li><svg><use href="#ok"/></svg><span class="tr">Her değişiklik Uçuş kaydı'na yazılır. İstersen tek tek, istersen hepsini birden geri alırsın.</span><span class="en">Every change goes into the Flight log. Undo them one by one or all at once.</span></li>
+        <li><svg><use href="#ok"/></svg><span class="tr">İlk değişiklikten önce Windows geri yükleme noktası almayı dener.</span><span class="en">It tries to create a Windows restore point before the first change.</span></li>
+        <li><svg><use href="#ok"/></svg><span class="tr">Sadece Windows'un kendi ayarlarını değiştirir; oyuna hiçbir şey eklemez.</span><span class="en">It only changes Windows' own settings and never injects anything into games.</span></li>
+        <li><svg><use href="#ok"/></svg><span class="tr">Kişisel veri göndermez.</span><span class="en">It sends no personal data.</span></li>
+      </ul>
+    </div>
+    <img class="shot" src="assets/log.webp" width="1280" height="822" loading="lazy" alt="Uçuş kaydı: yapılan değişiklikler ve geri al düğmeleri">
+  </div>
+</section>
+
+<section class="sec vid">
+  <div class="wrap">
+    <div class="phone"><video src="assets/reel.mp4" poster="assets/reel-poster.jpg" controls playsinline preload="none" aria-label="RigPilot tanıtım videosu"></video></div>
+    <div>
+      <h2><span class="tr">30 saniyede RigPilot</span><span class="en">RigPilot in 30 seconds</span></h2>
+      <p style="margin-top:14px;font-size:18px"><span class="tr">Yeni özellikleri ve ipuçlarını önce Instagram ve TikTok'ta paylaşıyoruz. Bir sorunun olursa WhatsApp destek grubumuza da yazabilirsin.</span><span class="en">We share new features and tips on Instagram and TikTok first. If something goes wrong, you can also ask in our WhatsApp support group.</span></p>
+      <div class="socials">
+        <a class="btn ghost" href="https://www.instagram.com/rigpilott" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@rigpilott</a>
+        <a class="btn ghost" href="https://www.tiktok.com/@rigpilot" target="_blank" rel="noopener"><svg><use href="#tt"/></svg>@rigpilot</a>
+        <a class="btn ghost" href="https://chat.whatsapp.com/JaQ0c8HBhwK4PO4SokJLy2" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span class="tr">Destek grubu</span><span class="en">Support group</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="paketler">
+  <div class="wrap">
+    <h2><span class="tr">Paketler</span><span class="en">Plans</span></h2>
+    <p class="intro"><span class="tr">Ücretsiz sürümle başla. Daha fazlası lazım olursa Plus'a ya da Premium'a geç.</span><span class="en">Start with the free version. Move to Plus or Premium when you want more.</span></p>
+    <div class="tblwrap">
+    <table class="tbl" id="tbl">
+      <thead><tr><th scope="col"><span class="tr">Özellik</span><span class="en">Feature</span></th><th scope="col"><span class="tr">Ücretsiz</span><span class="en">Free</span></th><th scope="col" class="p2">Plus</th><th scope="col" class="p3">Premium</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td></td>
+        <td><a class="btn pri" data-dl href="https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.exe"><span class="tr">İndir</span><span class="en">Download</span></a></td>
+        <td class="p2"><a class="btn ghost" href="https://ig.me/m/rigpilott" target="_blank" rel="noopener"><span class="tr">Bize yaz</span><span class="en">Message us</span></a></td>
+        <td class="p3"><a class="btn ghost" href="https://ig.me/m/rigpilott" target="_blank" rel="noopener"><span class="tr">Bize yaz</span><span class="en">Message us</span></a></td></tr></tfoot>
+    </table>
+    </div>
+    <div class="planbtns">
+      <a class="btn pri" data-dl href="https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.exe"><svg><use href="#dl"/></svg><span class="tr">Ücretsiz indir</span><span class="en">Download free</span></a>
+      <a class="btn ghost" href="https://ig.me/m/rigpilott" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span class="tr">Plus ya da Premium için yaz</span><span class="en">Message us for Plus or Premium</span></a>
+    </div>
+    <p class="note"><span class="tr">Fiyatlar ve satın alma için Instagram'dan yaz, sana key'ini gönderelim. Key'i uygulamada Hesap sayfasına girince paket açılır. Key bir bilgisayarda çalışır; bilgisayar değiştirirsen taşıyabilirsin.</span><span class="en">For prices and buying, message us on Instagram and we'll send your key. Enter it on the Account page in the app to unlock your plan. A key works on one PC, and you can move it if you change computers.</span></p>
+  </div>
+</section>
+
+<section class="sec faq" id="sss">
+  <div class="wrap">
+    <h2 style="margin-bottom:18px"><span class="tr">Sık sorulanlar</span><span class="en">Questions</span></h2>
+    <details><summary><span class="tr">Windows'uma zarar verir mi?</span><span class="en">Can it harm Windows?</span></summary><p><span class="tr">RigPilot sadece Windows'un kendi ayarlarını değiştirir ve her değişikliği Uçuş kaydı'na yazar. Her ayar tek tıkla geri alınır; ilk değişiklikten önce geri yükleme noktası almayı da dener.</span><span class="en">RigPilot only changes Windows' own settings and logs every change in the Flight log. Each one undoes in one click, and it tries to create a restore point before the first change.</span></p></details>
+    <details><summary><span class="tr">FPS'im kesin artar mı?</span><span class="en">Will my FPS definitely go up?</span></summary><p><span class="tr">Bilgisayara göre değişir. Kasmanın sebebi bir ayarsa fark hissedilir; donanım yetmiyorsa hiçbir ayar bunu tamamen çözemez. Bu yüzden FPS testiyle önce ve sonra ölçüp farkı kendin görürsün.</span><span class="en">It depends on your PC. If a setting is behind the stutter, you'll feel the difference; if the hardware isn't enough, no setting can fully fix that. That's why the FPS test lets you measure before and after and see for yourself.</span></p></details>
+    <details><summary><span class="tr">Windows "bilgisayarınız korundu" uyarısı veriyor</span><span class="en">Windows says it protected my PC</span></summary><p><span class="tr">RigPilot yeni bir uygulama ve henüz dijital imzası yok, bu yüzden Windows ilk açılışta bu uyarıyı gösterebilir. <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a bas.</span><span class="en">RigPilot is a new app without a code-signing certificate yet, so Windows may show this the first time. Click <b>More info</b>, then <b>Run anyway</b>.</span></p></details>
+    <details><summary><span class="tr">Neden yönetici izni istiyor?</span><span class="en">Why does it ask for administrator rights?</span></summary><p><span class="tr">Güç planı gibi sistem ayarlarını değiştirebilmek için Windows yönetici izni ister.</span><span class="en">Windows requires administrator rights to change system settings such as the power plan.</span></p></details>
+    <details><summary><span class="tr">Vanguard veya EAC gibi hile korumalarıyla sorun çıkar mı?</span><span class="en">Does it conflict with anti-cheat like Vanguard or EAC?</span></summary><p><span class="tr">RigPilot oyuna bir şey enjekte etmez ve oyun dosyalarına dokunmaz. Sadece Windows ayarlarını ve programların önceliğini değiştirir; FPS sayacı da Windows'un kendi kayıtlarından okur.</span><span class="en">RigPilot doesn't inject anything into games or touch game files. It only changes Windows settings and program priorities, and the FPS counter reads Windows' own event data.</span></p></details>
+    <details><summary><span class="tr">Hangi Windows sürümlerinde çalışır?</span><span class="en">Which Windows versions does it support?</span></summary><p><span class="tr">64 bit Windows 10 ve Windows 11. Microsoft Edge WebView2 gerekir; çoğu bilgisayarda zaten yüklüdür, yoksa RigPilot indirme sayfasını açar. Bazı ayarlar sadece Windows 11'de vardır, uygulama bunları sana göre gösterir.</span><span class="en">64-bit Windows 10 and Windows 11. It needs Microsoft Edge WebView2, which most PCs already have; if yours doesn't, RigPilot opens the download page. A few settings exist only on Windows 11, and the app shows you what fits your PC.</span></p></details>
+    <details><summary><span class="tr">Güncellemeler nasıl geliyor?</span><span class="en">How do updates work?</span></summary><p><span class="tr">Uygulama yeni sürümü kendisi bulur ve tek tıkla güncellenir. Tekrar indirmen gerekmez.</span><span class="en">The app finds new versions by itself and updates in one click. No need to download it again.</span></p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="RigPilot"><svg><use href="#mark"/></svg><span>Rig<b>Pilot</b></span></a>
+    <nav aria-label="Bağlantılar">
+      <a href="https://www.instagram.com/rigpilott" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@rigpilot" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://chat.whatsapp.com/JaQ0c8HBhwK4PO4SokJLy2" target="_blank" rel="noopener"><span class="tr">WhatsApp destek</span><span class="en">WhatsApp support</span></a>
+      <a href="licenses/PresentMon-LICENSE.txt"><span class="tr">PresentMon lisansı</span><span class="en">PresentMon licence</span></a>
+      <a href="licenses/three.js-LICENSE.txt"><span class="tr">three.js lisansı</span><span class="en">three.js licence</span></a>
+    </nav>
+    <small>© 2026 RigPilot</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var FT=[
+    ['Sistem analizi ve puan','PC analysis and score',1,1,1],
+    ['Güvenli ayarlar','Safe settings',1,1,1],
+    ['Temizlik, ping testi, açılış uygulamaları','Cleanup, ping test, startup apps',1,1,1],
+    ['Format sonrası kurulum','Post-install setup',1,1,1],
+    ['Uçuş kaydı ve tek tıkla geri alma','Flight log and one-click undo',1,1,1],
+    ["3D donanım ve BIOS'a yeniden başlatma",'3D hardware and restart into BIOS',1,1,1],
+    ['Sürücüler: ekran kartı, chipset, anakart, BIOS','Drivers: graphics, chipset, board, BIOS',1,1,1],
+    ['Tüm ayarlar ve hazır rotalar','All settings and preset routes',0,1,1],
+    ['Turbo: oyunda otomatik oyun modu','Turbo: automatic game mode',0,1,1],
+    ['Oyunlar, Oyna düğmesi, başlatma kodları','Games, Play button, launch options',0,1,1],
+    ['FPS testi ve oyun içi canlı FPS','FPS test and in-game live FPS',0,1,1],
+    ['Bellek önbelleğini boşaltma','Clearing the memory cache',0,1,1],
+    ['Donanım sağlığı: SSD ömrü, pil, donanım hataları','Hardware health: SSD life, battery, hardware errors',0,0,1],
+    ['BIOS rehberi: anakartına göre adım adım','BIOS guide: step by step for your board',0,0,1],
+    ['Crosshair stüdyosu','Crosshair studio',0,0,1],
+    ['Turbo Pro: oyun önceliği ve bellek boşaltma','Turbo Pro: game priority and memory clearing',0,0,1],
+    ['Öncelikli destek ve yeni özelliklere ilk erişim','Priority support and early access to new features',0,0,1]
+  ];
+  var mark=function(v,c){return '<td class="'+c+'">'+(v?'<svg class="yes" aria-label="var"><use href="#ok"/></svg>':'<svg class="no" aria-label="yok"><use href="#dash"/></svg>')+'</td>'};
+  document.querySelector('#tbl tbody').innerHTML=FT.map(function(r){
+    return '<tr><th scope="row"><span class="tr">'+r[0]+'</span><span class="en">'+r[1]+'</span></th>'+mark(r[2],'')+mark(r[3],'p2')+mark(r[4],'p3')+'</tr>';
+  }).join('');
+
+  // language: saved choice, else the browser's
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('rp-lang')}catch(e){}
+  var nav=(navigator.language||'tr').toLowerCase();
+  setLang(saved||(nav.indexOf('tr')===0?'tr':'en'));
+  function setLang(l){
+    root.lang=l;
+    document.title=l==='tr'?'RigPilot: oyun bilgisayarı için tek tıkla optimizasyon':'RigPilot: one-click optimizer for gaming PCs';
+  }
+  document.getElementById('lang').addEventListener('click',function(){
+    var l=root.lang==='tr'?'en':'tr'; setLang(l);
+    try{localStorage.setItem('rp-lang',l)}catch(e){}
+  });
+
+  // newest download from the same file the app's updater reads
+  fetch('latest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(j&&typeof j.url==='string'&&j.url.indexOf('https://raw.githubusercontent.com/haquto/rigpilot-updates/')===0)
+      document.querySelectorAll('[data-dl]').forEach(function(a){a.href=j.url});
+    if(j&&j.version) document.querySelectorAll('[data-ver]').forEach(function(s){s.textContent=j.version});
+  }).catch(function(){});
+  document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){
+    var n=document.getElementById('dlnote'); n.hidden=false;
+    if(a.closest('.top')||a.closest('.tbl')) n.scrollIntoView({behavior:'smooth',block:'center'});
+  })});
+
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('sc',scrollY>8)},{passive:true});
+})();
+</script>
+</body>
+</html>
