@@ -1,6 +1,5 @@
 {
-  "version": "1.0",
-  "notes": "RigPilot 1.0: Yeni Sürücüler aracı (ekran kartı, chipset, anakart ve BIOS tek ekranda, üreticinin resmî sayfasına tek tık), 5 yeni Windows ayarı, kategorilere ayrılmış ayarlar, Turbo'da haftalık oyun grafiği, temaya uyan başlık çubuğu, daha akıcı geçişler ve düzeltmeler.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.exe",
-  "sha256": "5121685a8cb631401ef106aa1d52d161f39b99ca6536004c1d4e7b8e7cd5962a"
+  "version": "1.0.1",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.1.exe",
+  "sha256": "ffd7f777fe27297b4c53a9ad6713a0237afda6ce8fc4aa306b379bb49de671ad"
 }
