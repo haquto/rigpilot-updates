@@ -327,7 +327,7 @@ footer small{color:#6D7686;font-size:13px}
 
 <section class="sec vid">
   <div class="wrap">
-    <div class="phone"><video src="assets/reel.mp4" poster="assets/reel-poster.jpg" controls playsinline preload="none" aria-label="RigPilot tanıtım videosu"></video></div>
+    <div class="phone"><video id="reel" src="assets/reel.mp4" poster="assets/reel-poster.jpg" controls playsinline preload="none" aria-label="RigPilot tanıtım videosu"></video></div>
     <div>
       <h2><span class="tr">30 saniyede RigPilot</span><span class="en">RigPilot in 30 seconds</span></h2>
       <p style="margin-top:14px;font-size:18px"><span class="tr">Yeni özellikleri ve ipuçlarını önce Instagram ve TikTok'ta paylaşıyoruz. Bir sorunun olursa WhatsApp destek grubumuza da yazabilirsin.</span><span class="en">We share new features and tips on Instagram and TikTok first. If something goes wrong, you can also ask in our WhatsApp support group.</span></p>
@@ -424,6 +424,14 @@ footer small{color:#6D7686;font-size:13px}
   function setLang(l){
     root.lang=l;
     document.title=l==='tr'?'RigPilot: oyun bilgisayarı için tek tıkla optimizasyon':'RigPilot: one-click optimizer for gaming PCs';
+    // the promo reel has a Turkish and an English cut
+    var v=document.getElementById('reel'), src=l==='tr'?'assets/reel.mp4':'assets/reel-en.mp4';
+    if(v&&v.getAttribute('src')!==src){
+      v.pause(); v.setAttribute('src',src);
+      v.setAttribute('poster',l==='tr'?'assets/reel-poster.jpg':'assets/reel-en-poster.jpg');
+      v.setAttribute('aria-label',l==='tr'?'RigPilot tanıtım videosu':'RigPilot promo video');
+      v.load();
+    }
   }
   document.getElementById('lang').addEventListener('click',function(){
     var l=root.lang==='tr'?'en':'tr'; setLang(l);
