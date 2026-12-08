@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "notes": "RigPilot 1.0.5: Yeni arayüz. Daha koyu ve net kokpit, yeni yazı tipi, 3B derinlik ve canlı durum kartlarında Rahat/Normal/Yüksek etiketleri. Yeni: Oyun → Crosshair'de kendi görselini yükle (PNG, JPG, SVG, WebP, GIF); boyut, saydamlık ve koyu arka planı gizleme. HDR ve ekran rengi 1.0.2'deki gibi.",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.5.exe",
-  "sha256": "5e860e32a1ef762645e26fa2c7ad3888859a72a9ef00c5caf1e506cf8650132f"
+  "version": "1.0.6",
+  "notes": "RigPilot 1.0.6: Yeni kokpit düzeni. Menü artık solda, paneller gösterge çerçeveli, ekranlar daha geniş. Oyun → Crosshair'e yüklediğin GIF artık oyunda da hareket ediyor; crosshair stüdyosu yeni düzende (önizleme solda, ayarlar sağda).",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.6.exe",
+  "sha256": "11c3c77b0467acdfaa68432c6f881385895ade427e32728a998960e43edfb5d0"
 }
