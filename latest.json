@@ -1,6 +1,6 @@
 {
-  "version": "1.0.6",
-  "notes": "RigPilot 1.0.6: Yeni kokpit düzeni. Menü artık solda, paneller gösterge çerçeveli, ekranlar daha geniş. Oyun → Crosshair'e yüklediğin GIF artık oyunda da hareket ediyor; crosshair stüdyosu yeni düzende (önizleme solda, ayarlar sağda).",
-  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.0.6.exe",
-  "sha256": "11c3c77b0467acdfaa68432c6f881385895ade427e32728a998960e43edfb5d0"
+  "version": "1.1",
+  "notes": "RigPilot 1.1: Daha sade ve kararlı. Arayüz sade haline döndü; ekran rengi, Turbo, crosshair ve bütün araçlar yerinde.",
+  "url": "https://raw.githubusercontent.com/haquto/rigpilot-updates/main/files/RigPilot-1.1.exe",
+  "sha256": "8935f97171530cc8f92d9252a7cd58066b1062a3a9557492417d56d8066b1615"
 }
